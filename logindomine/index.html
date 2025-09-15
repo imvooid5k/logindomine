@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página de Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --accent-color: #1abc9c;
+      --background-light: #f5f7fa;
+      --input-bg: #ffffff;
+      --input-border: #bdc3c7;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--background-light);
+      color: var(--primary-color);
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    header nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--primary-color);
+      font-weight: 500;
+    }
+
+    .login-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px var(--shadow);
+      z-index: 20;
+    }
+
+    .login-container h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+
+    .login-container form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-container form input {
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 16px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background-color: var(--input-bg);
+      transition: border-color 0.3s;
+    }
+
+    .login-container form input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 5px rgba(26, 188, 156, 0.4);
+    }
+
+    .login-container form .btn-login {
+      padding: 14px;
+      font-size: 16px;
+      background-color: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .login-container form .btn-login:hover {
+      background-color: #16a085;
+    }
+
+    .login-container .extra {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .login-container .extra a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .login-container .extra a:hover {
+      text-decoration: underline;
+    }
+
+    /* Fundo com SVGs de folhas */
+    .svg-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .svg-background img {
+      position: absolute;
+      max-width: 50%;
+      opacity: 0.7;
+    }
+
+    /* Posições das folhas - você pode ajustar */
+    .leaf-top-left {
+      top: 0;
+      left: 0;
+      width: 40%;
+      transform: translate(-20%, -20%);
+    }
+    .leaf-bottom-right {
+      bottom: 0;
+      right: 0;
+      width: 60%;
+      transform: translate(20%, 20%);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 15px 20px;
+      }
+      .login-container {
+        margin: 30px 10px;
+        padding: 40px 15px;
+      }
+      .login-container form input, .login-container form .btn-login {
+        font-size: 14px;
+        padding: 12px 14px;
+      }
+    }
+
+    /* Opcional: animação suave das folhas (leve movimento para dar vida) */
+    @keyframes float-leaf {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(10px, 10px) rotate(5deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    .leaf-top-left {
+      animation: float-leaf 8s infinite ease-in-out;
+    }
+    .leaf-bottom-right {
+      animation: float-leaf 10s infinite ease-in-out reverse;
+    }
+  </style>
+</head>
+<body>
+  <div class="svg-background">
+    <!-- você pode trocar o src para os SVGs que preferir -->
+    <img src="images/05.jpg" alt="Folha Topo Esquerda" class="leaf-top-left">
+    <img src="images/thomaznomine.png" alt="Folha Inferior Direita" class="leaf-bottom-right">
+  </div>
+
+  <header>
+    <div class="logo">MeuApp</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Catalogue</a>
+      <a href="#">Login</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <main style="display:flex;justify-content:center;align-items:center; height: calc(100vh - 80px);">
+    <div class="login-container">
+      <h1>Welcome!</h1>
+      <form id="loginForm">
+        <input type="text" id="username" name="username" placeholder="Username">
+        <input type="password" id="password" name="password" placeholder="Password">
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+      <div class="extra">
+        <a href="#">Forgot Password?</a> | <a href="#">Create Account</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      if (!user || !pass) {
+        alert('Por favor, preencha usuário e senha.');
+      } else {
+        // Aqui você pode fazer chamada pra servidor ou outra lógica
+        alert('Login realizado! \\nUsuário: ' + user);
+      }
+    });
+  </script>
+  <script src="main.js"></script>
+  <script src="sw.js"></script>
+</body>
+</html>
